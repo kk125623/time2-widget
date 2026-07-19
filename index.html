@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mini Clock Widget</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+    background:transparent;
+    font-family:
+        "Inter",
+        "Helvetica Neue",
+        "Noto Sans JP",
+        sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.widget{
+
+    width:100%;
+    max-width:320px;
+
+    padding:18px;
+
+    border-radius:12px;
+
+    background:linear-gradient(
+        135deg,
+        #19a3ff 0%,
+        #19c6ff 50%,
+        #19a3ff 100%
+    );
+
+    color:#fff;
+
+    text-align:center;
+
+    min-height:128px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    box-shadow:
+        0 4px 12px rgba(0,0,0,.08);
+
+}
+
+.time{
+
+    font-size:clamp(40px,8vw,56px);
+
+    font-weight:700;
+
+    line-height:1;
+
+    letter-spacing:1px;
+
+    text-shadow:
+        0 1px 4px rgba(0,0,0,.12);
+
+}
+
+.date{
+
+    margin-top:8px;
+
+    font-size:clamp(13px,2.3vw,15px);
+
+    font-weight:500;
+
+    opacity:.88;
+
+    letter-spacing:.2px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="widget">
+
+    <div class="time" id="time">
+        00:00
+    </div>
+
+    <div class="date" id="date">
+        1月1日（木）
+    </div>
+
+</div>
+
+<script>
+
+const weekdays = [
+    "日",
+    "月",
+    "火",
+    "水",
+    "木",
+    "金",
+    "土"
+];
+
+function updateClock(){
+
+    const now = new Date();
+
+    const hour = String(now.getHours()).padStart(2,"0");
+    const minute = String(now.getMinutes()).padStart(2,"0");
+
+    const year = now.getFullYear();
+    const month = now.getMonth() + 1;
+    const day = now.getDate();
+
+    const weekday = weekdays[now.getDay()];
+
+    document.getElementById("time").textContent =
+        `${hour}:${minute}`;
+
+    document.getElementById("date").textContent =
+        `${month}月${day}日 (${weekday})`;
+
+}
+
+function startClock(){
+
+    updateClock();
+
+    const delay = 60000 - (Date.now() % 60000);
+
+    setTimeout(function(){
+
+        updateClock();
+
+        setInterval(updateClock,60000);
+
+    },delay);
+
+}
+
+startClock();
+
+</script>
+
+</body>
+</html>
